@@ -3,249 +3,193 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#08090e">
-<title>VYRO — Social</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VYRO — Social Network</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#08090e;--panel:#11131c;--line:#252735;--text:#f5f5fa;--muted:#9295a7;--purple:#a78bfa}
-body{background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
-button,input,textarea{font:inherit}
+*{box-sizing:border-box}
+body{margin:0;background:#090a10;color:#fff;font-family:Arial,sans-serif}
+.auth{min-height:100vh;display:grid;place-items:center;padding:20px}
+.card{width:100%;max-width:390px;background:#151722;border:1px solid #303244;border-radius:18px;padding:28px}
+.logo{font-size:38px;font-weight:900;letter-spacing:3px;color:#a78bfa}
+h2{margin-bottom:8px}
+p{color:#a5a7b6;line-height:1.5}
+input{width:100%;padding:14px;margin:8px 0;background:#090a10;border:1px solid #343647;border-radius:9px;color:white}
 button{cursor:pointer}
-#app{display:grid;grid-template-columns:240px minmax(0,650px) 280px;gap:30px;max-width:1300px;margin:auto;padding:20px}
-.sidebar{height:100vh;position:sticky;top:0;border-right:1px solid var(--line);padding:20px 15px}
-.logo{font-size:34px;font-weight:900;letter-spacing:3px;margin:8px 0 38px;background:linear-gradient(90deg,#a78bfa,#52d9f7);color:transparent;background-clip:text}
-.nav button{display:flex;align-items:center;gap:18px;width:100%;padding:15px 12px;border:0;background:none;color:var(--text);border-radius:12px;text-align:left;font-size:16px;margin-bottom:7px}
-.nav button:hover,.nav button.active{background:#202230}
-.nav .symbol{font-size:23px;width:28px;text-align:center}
-.nav .create{background:var(--purple);color:#08090e;margin-top:20px;font-weight:bold;justify-content:center}
-main{min-width:0;padding:12px 0}
-.top{display:flex;justify-content:space-between;align-items:center;padding:10px 0 20px}
-.top h2{font-size:23px}
-.top button{background:none;border:1px solid var(--line);color:white;padding:9px 14px;border-radius:10px}
-.stories{display:flex;gap:17px;overflow:auto;padding:15px 2px 25px}
-.story{flex:0 0 68px;text-align:center;color:var(--muted);font-size:12px}
-.story img{width:65px;height:65px;border-radius:50%;object-fit:cover;padding:3px;border:2px solid var(--purple);margin-bottom:6px}
-.story p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.post{border:1px solid var(--line);border-radius:14px;margin-bottom:24px;overflow:hidden;background:var(--panel)}
-.post-head{display:flex;align-items:center;gap:12px;padding:13px}
-.avatar{width:40px;height:40px;border-radius:50%;object-fit:cover}
-.post-user{font-size:14px;font-weight:bold}
-.post-time{font-size:12px;color:var(--muted);margin-top:4px}
-.post-photo{width:100%;display:block;max-height:650px;object-fit:cover;background:#202230}
-.post-actions{display:flex;gap:18px;padding:13px;font-size:23px}
-.post-actions button{border:0;background:none;color:white;font-size:22px}
-.post-caption{padding:0 14px 15px;font-size:14px;line-height:1.5}
-.right{padding-top:35px}
-.mini{display:flex;align-items:center;gap:12px;margin-bottom:30px}
-.mini img{width:45px;height:45px;border-radius:50%}
-.muted{font-size:12px;color:var(--muted);margin-top:5px}
-.right h4{color:var(--muted);margin-bottom:20px}
-.footer{font-size:11px;color:#666a7a;line-height:2;margin-top:40px}
-.page-title{font-size:25px;margin:15px 0 20px}
-.search{width:100%;padding:14px;background:var(--panel);border:1px solid var(--line);border-radius:12px;color:white;margin-bottom:20px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
-.grid img{width:100%;aspect-ratio:1;object-fit:cover}
-.reel{position:relative;background:#171925;border-radius:15px;overflow:hidden;margin-bottom:20px}
-.reel img{width:100%;max-height:600px;object-fit:cover;display:block}
-.reel-info{padding:12px}
-.empty{padding:55px 15px;text-align:center;color:var(--muted);line-height:1.8}
-.panel{background:var(--panel);border:1px solid var(--line);padding:18px;border-radius:14px;margin-bottom:14px}
-.panel input,.panel textarea{width:100%;background:#08090e;border:1px solid var(--line);padding:12px;color:white;border-radius:9px;margin:8px 0}
-.primary{background:var(--purple);color:#08090e;border:0;border-radius:9px;padding:12px 17px;font-weight:bold}
-.mobile{display:none}
-@media(max-width:1050px){
-#app{grid-template-columns:75px minmax(0,650px);gap:20px}
-.right{display:none}
-.sidebar{padding:15px 8px}
-.logo{font-size:22px}
-.nav button{justify-content:center}
-.nav .label{display:none}
-}
-@media(max-width:650px){
-#app{display:block;padding:0 0 75px}
-.sidebar{height:auto;position:static;border:0;padding:10px 15px}
-.logo{font-size:28px;margin:5px}
-.nav{display:none}
-main{padding:0}
-.top{padding:12px 15px}
-.stories{padding-left:14px}
-.post{border-radius:0;border-left:0;border-right:0}
-.mobile{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:space-around;background:#11131cf5;border-top:1px solid var(--line);padding:13px 5px;z-index:5}
-.mobile button{border:0;background:none;color:white;font-size:23px}
-}
+.primary{width:100%;padding:14px;background:#a78bfa;color:#090a10;border:0;border-radius:9px;font-weight:bold;margin-top:10px}
+.link{background:none;border:0;color:#b9a5ff;padding:12px 0}
+#status{font-size:13px;color:#ff9eae;min-height:20px}
+#app{display:none}
+header{padding:18px 5%;border-bottom:1px solid #292b39;display:flex;justify-content:space-between;align-items:center}
+header .logo{font-size:28px}
+header button{background:#a78bfa;border:0;border-radius:8px;padding:10px}
+main{max-width:750px;margin:35px auto;padding:15px}
+.panel{background:#151722;border:1px solid #292b39;border-radius:14px;padding:20px;margin-bottom:18px}
+.panel h2{color:#b9a5ff}
 </style>
 </head>
 <body>
-<div id="app">
 
-<aside class="sidebar">
+<section class="auth" id="authScreen">
+<div class="card">
 <div class="logo">VYRO.</div>
-<nav class="nav">
-<button class="active" onclick="page('home')"><span class="symbol">⌂</span><span class="label">Home</span></button>
-<button onclick="page('search')"><span class="symbol">⌕</span><span class="label">Search</span></button>
-<button onclick="page('explore')"><span class="symbol">▦</span><span class="label">Explore</span></button>
-<button onclick="page('reels')"><span class="symbol">▶</span><span class="label">Reels</span></button>
-<button onclick="page('messages')"><span class="symbol">✉</span><span class="label">Messages</span></button>
-<button onclick="page('notifications')"><span class="symbol">♡</span><span class="label">Notifications</span></button>
-<button onclick="page('profile')"><span class="symbol">◉</span><span class="label">Profile</span></button>
-<button class="create" onclick="page('create')"><span class="symbol">＋</span><span class="label">Create</span></button>
-</nav>
-</aside>
+<h2 id="title">Welcome to VYRO</h2>
+<p id="subtitle">Join the community. Share your world.</p>
 
+<form id="authForm">
+<input id="name" placeholder="Your name" hidden>
+<input id="email" type="email" placeholder="Email address" required>
+<input id="password" type="password" placeholder="Password (minimum 6 characters)" minlength="6" required>
+<div id="status" role="status"></div>
+<button type="button" class="link" id="forgot">Forgot Password?</button>
+<button class="primary" id="submit">Sign in</button>
+</form>
+
+<p id="switchText">New to VYRO?</p>
+<button class="link" id="switch">Create account</button>
+</div>
+</section>
+
+<section id="app">
+<header>
+<div class="logo">VYRO.</div>
+<button id="logout">Log out</button>
+</header>
 <main>
-<div class="top">
-<h2 id="heading">Home</h2>
-<button onclick="page('profile')">My Profile</button>
+<div class="panel">
+<h2 id="welcome">Welcome to VYRO</h2>
+<p>Your account is connected successfully.</p>
 </div>
-<div id="content"></div>
+<div class="panel">
+<h2>Your profile</h2>
+<p id="profileEmail"></p>
+<p id="profileName"></p>
+</div>
+<div class="panel">
+<h2>VYRO Social</h2>
+<p>Your account system is ready. We'll build the real social feed and other features next.</p>
+</div>
 </main>
+</section>
 
-<aside class="right">
-<div class="mini">
-<img src="https://i.pravatar.cc/100?img=12" alt="">
-<div><b>VYRO User</b><div class="muted">Welcome to VYRO</div></div>
-</div>
-<h4>COMMUNITY</h4>
-<div class="panel">
-<b>Discover VYRO</b>
-<p class="muted">Connect, share and discover new creators.</p>
-</div>
-<div class="footer">About · Help · Privacy · Terms<br>© 2026 VYRO</div>
-</aside>
-</div>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
 
-<div class="mobile">
-<button onclick="page('home')">⌂</button>
-<button onclick="page('search')">⌕</button>
-<button onclick="page('create')">＋</button>
-<button onclick="page('reels')">▶</button>
-<button onclick="page('profile')">◉</button>
-</div>
+import {
+getAuth,onAuthStateChanged,createUserWithEmailAndPassword,
+signInWithEmailAndPassword,signOut,updateProfile,
+sendPasswordResetEmail
+} from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
 
-<script>
-const content=document.getElementById("content");
+import {
+getFirestore,doc,setDoc,getDoc,serverTimestamp
+} from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
 
-const demoPosts=[
-{user:"creative.world",img:"https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=900",caption:"Finding beauty in every journey. ✨",avatar:1},
-{user:"daily.vibes",img:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=900",caption:"A little escape from the ordinary.",avatar:2},
-{user:"art.gallery",img:"https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=900",caption:"Nature has its own magic. 🌿",avatar:3}
-];
+const firebaseConfig={
+apiKey:"AIzaSyD5U60XLyu34C9BTScx4e1RBLLVCEISFMU",
+authDomain:"vyro-6d5a7.firebaseapp.com",
+projectId:"vyro-6d5a7",
+storageBucket:"vyro-6d5a7.firebasestorage.app",
+messagingSenderId:"539610041652",
+appId:"1:539610041652:web:4cf9ff04f013437d56e961"
+};
 
-function home(){
-document.getElementById("heading").textContent="Home";
-content.innerHTML=`
-<div class="stories">
-${["Your Story","alex","sarah","rohan","maya","creative"].map((n,i)=>`
-<div class="story">
-<img src="https://i.pravatar.cc/100?img=${i+10}" alt="">
-<p>${n}</p>
-</div>`).join("")}
-</div>
-<div id="feed">${demoPosts.map((p,i)=>`
-<article class="post">
-<div class="post-head">
-<img class="avatar" src="https://i.pravatar.cc/100?img=${p.avatar+10}" alt="">
-<div><div class="post-user">${p.user}</div><div class="post-time">VYRO community</div></div>
-</div>
-<img class="post-photo" src="${p.img}" alt="Post">
-<div class="post-actions">
-<button onclick="like(this)">♡</button>
-<button onclick="comment()">♧</button>
-<button onclick="alert('Sharing will be connected soon.')">➤</button>
-<button onclick="save(this)" style="margin-left:auto">♧</button>
-</div>
-<div class="post-caption"><b>${p.user}</b> ${p.caption}</div>
-</article>`).join("")}</div>`;
+const firebaseApp=initializeApp(firebaseConfig);
+const auth=getAuth(firebaseApp);
+const db=getFirestore(firebaseApp);
+
+const $=id=>document.getElementById(id);
+let signup=false;
+
+$("switch").onclick=()=>{
+signup=!signup;
+$("name").hidden=!signup;
+$("name").required=signup;
+$("title").textContent=signup?"Create your VYRO account":"Welcome to VYRO";
+$("subtitle").textContent=signup?"Join the community and share your world.":"Sign in to your account.";
+$("submit").textContent=signup?"Create account":"Sign in";
+$("switchText").textContent=signup?"Already have an account?":"New to VYRO?";
+$("switch").textContent=signup?"Sign in":"Create account";
+$("forgot").hidden=signup;
+$("status").textContent="";
+};
+
+$("authForm").onsubmit=async e=>{
+e.preventDefault();
+$("submit").disabled=true;
+$("status").textContent="Please wait…";
+
+const email=$("email").value.trim();
+const password=$("password").value;
+const name=$("name").value.trim();
+
+try{
+if(signup){
+if(name.length<2)throw new Error("Enter a name with at least 2 characters.");
+
+const result=await createUserWithEmailAndPassword(auth,email,password);
+await updateProfile(result.user,{displayName:name});
+
+await setDoc(doc(db,"users",result.user.uid),{
+uid:result.user.uid,
+name:name,
+email:email,
+bio:"",
+photoURL:"",
+createdAt:serverTimestamp()
+});
+}else{
+await signInWithEmailAndPassword(auth,email,password);
 }
-
-function like(btn){
-btn.textContent=btn.textContent==="♡"?"♥":"♡";
-btn.style.color=btn.textContent==="♥"?"#ff5277":"white";
+$("status").textContent="";
+}catch(error){
+const messages={
+"auth/email-already-in-use":"This email already has an account. Please sign in.",
+"auth/invalid-email":"Enter a valid email address.",
+"auth/weak-password":"Password must have at least 6 characters.",
+"auth/invalid-credential":"Incorrect email or password.",
+"auth/too-many-requests":"Too many attempts. Please wait.",
+"auth/network-request-failed":"Check your internet connection."
+};
+$("status").textContent=messages[error.code]||error.message;
 }
-function save(btn){
-btn.textContent=btn.textContent==="♧"?"▣":"♧";
+$("submit").disabled=false;
+};
+
+$("forgot").onclick=async()=>{
+const email=$("email").value.trim();
+if(!email){
+$("status").textContent="Enter your email address first.";
+return;
 }
-function comment(){
-alert("Comments will be connected to Firebase in a later step.");
+try{
+await sendPasswordResetEmail(auth,email);
+$("status").style.color="#8ee6b2";
+$("status").textContent="Reset email sent. Check your inbox and spam folder.";
+}catch(error){
+$("status").style.color="#ff9eae";
+$("status").textContent="Could not send reset email. Check the email and try again.";
 }
+};
 
-function page(name){
-const titles={home:"Home",search:"Search",explore:"Explore",reels:"Reels",messages:"Messages",notifications:"Notifications",profile:"Profile",create:"Create"};
-document.getElementById("heading").textContent=titles[name]||"VYRO";
+$("logout").onclick=()=>signOut(auth);
 
-if(name==="home"){home();return;}
-
-if(name==="search"){
-content.innerHTML=`
-<h2 class="page-title">Search</h2>
-<input class="search" placeholder="Search people and posts...">
-<p class="empty">Search and discover creators on VYRO.</p>`;
+onAuthStateChanged(auth,async user=>{
+if(!user){
+$("authScreen").style.display="grid";
+$("app").style.display="none";
 return;
 }
 
-if(name==="explore"){
-content.innerHTML=`
-<h2 class="page-title">Explore</h2>
-<div class="grid">${demoPosts.map(p=>`<img src="${p.img}" alt="">`).join("")}</div>`;
-return;
-}
+$("authScreen").style.display="none";
+$("app").style.display="block";
 
-if(name==="reels"){
-content.innerHTML=`
-<h2 class="page-title">Reels</h2>
-<div class="empty">Your short-video feed will appear here.</div>`;
-return;
-}
+const profile=await getDoc(doc(db,"users",user.uid));
+const data=profile.exists()?profile.data():{};
 
-if(name==="messages"){
-content.innerHTML=`
-<h2 class="page-title">Messages</h2>
-<div class="panel">Your conversations will appear here.</div>`;
-return;
-}
-
-if(name==="notifications"){
-content.innerHTML=`
-<h2 class="page-title">Notifications</h2>
-<div class="panel">You're all caught up!</div>`;
-return;
-}
-
-if(name==="profile"){
-content.innerHTML=`
-<h2 class="page-title">Your Profile</h2>
-<div class="panel">
-<div class="mini"><img src="https://i.pravatar.cc/100?img=12" alt=""><div><b>VYRO User</b><div class="muted">Your profile description</div></div></div>
-<div style="display:flex;gap:25px;margin:20px 0;font-size:14px">
-<span><b>0</b> posts</span><span><b>0</b> followers</span><span><b>0</b> following</span>
-</div>
-<button class="primary" onclick="alert('Profile editing will be connected soon.')">Edit Profile</button>
-</div>
-<div class="empty">Your posts will appear here.</div>`;
-return;
-}
-
-if(name==="create"){
-content.innerHTML=`
-<h2 class="page-title">Create Post</h2>
-<div class="panel">
-<input id="post-image" placeholder="Paste public image URL">
-<textarea id="post-caption" placeholder="Write a caption..." rows="4"></textarea>
-<button class="primary" onclick="publishDemo()">Share</button>
-</div>`;
-}
-}
-
-function publishDemo(){
-const url=document.getElementById("post-image").value.trim();
-const caption=document.getElementById("post-caption").value.trim();
-if(!url.startsWith("https://")){alert("Enter an image URL beginning with https://");return;}
-demoPosts.unshift({user:"you",img:url,caption,avatar:12});
-page("home");
-}
-
-home();
+$("welcome").textContent="Welcome, "+(user.displayName||"VYRO member");
+$("profileEmail").textContent=user.email||"";
+$("profileName").textContent="Name: "+(data.name||user.displayName||"Member");
+});
 </script>
 </body>
 </html>
