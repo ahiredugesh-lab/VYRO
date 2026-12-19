@@ -3,116 +3,149 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VYRO — Social</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VYRO | Social</title>
 <style>
+:root{--bg:#08090e;--panel:#11131d;--line:#292c3b;--text:#f5f5fa;--muted:#999cad;--accent:#927bff}
 *{box-sizing:border-box}
-body{margin:0;background:#080910;color:#f5f5fa;font-family:Arial,sans-serif}
+body{margin:0;background:var(--bg);color:var(--text);font:15px Arial,sans-serif}
 button,input,textarea{font:inherit}
 button{cursor:pointer}
-header{height:65px;border-bottom:1px solid #252638;display:flex;align-items:center;justify-content:space-between;padding:0 6%;position:sticky;top:0;background:#0c0d17;z-index:5}
-.logo{font-size:27px;font-weight:900;color:#a99bff;letter-spacing:2px}
-header span{color:#999}
-.layout{max-width:1100px;margin:25px auto;display:grid;grid-template-columns:210px minmax(0,600px) 220px;gap:22px;padding:0 14px}
-.panel,.card{background:#121421;border:1px solid #292b3d;border-radius:15px;padding:18px;margin-bottom:16px}
-nav button,.action{display:block;width:100%;padding:13px;margin:5px 0;border:0;border-radius:10px;background:transparent;color:#ddd;text-align:left}
-nav button:hover,.active{background:#25213e;color:#b8aaff}
-h2,h3{margin-top:0}
-input,textarea{width:100%;padding:13px;border-radius:9px;border:1px solid #33364a;background:#0b0d17;color:white;margin:7px 0}
-textarea{resize:vertical;min-height:75px}
-.primary{background:#7964ed;color:white;border:0;padding:12px 17px;border-radius:9px;font-weight:bold}
-.secondary{background:#25263a;color:#eee;border:1px solid #3b3d53;padding:10px 14px;border-radius:9px}
-.post-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
-.avatar{width:39px;height:39px;border-radius:50%;background:#7664dc;display:grid;place-items:center;font-weight:bold}
-.post-image{width:100%;max-height:520px;object-fit:cover;border-radius:10px;margin-top:10px}
-.muted{color:#999bad;font-size:13px}
-.post-actions{display:flex;gap:12px;margin-top:12px}
-.post-actions button{background:none;border:0;color:#c3b8ff;padding:6px}
-.auth{max-width:410px;margin:80px auto;padding:25px}
+a{color:var(--accent)}
 .hidden{display:none!important}
-#message{color:#ff9b9b;margin:10px 0}
-.comment{padding:9px;border-top:1px solid #303143;font-size:14px}
-.profile-line{display:flex;justify-content:space-between;align-items:center;gap:10px}
-#feed{min-width:0}
-@media(max-width:850px){.layout{grid-template-columns:1fr;max-width:650px}aside{display:none}header{padding:0 15px}}
+header{height:64px;position:sticky;top:0;z-index:10;background:#0b0c13;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(calc((100vw - 1150px)/2),18px)}
+.logo{font-size:27px;font-weight:900;letter-spacing:2px;color:#b4a3ff}
+.wrap{max-width:1150px;margin:25px auto;display:grid;grid-template-columns:225px minmax(0,620px) 260px;gap:25px;padding:0 15px}
+.panel,.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:17px;margin-bottom:16px}
+nav button{display:block;width:100%;text-align:left;padding:14px;border:0;border-radius:10px;color:#ddd;background:none;margin:3px 0}
+nav button:hover,nav button.active{background:#292440;color:#c5b9ff}
+.primary{background:#8068ef;border:0;color:white;border-radius:9px;padding:11px 16px;font-weight:bold}
+.secondary{background:#25283a;border:1px solid #393d50;color:white;border-radius:9px;padding:9px 13px}
+input,textarea{width:100%;padding:12px;margin:6px 0;background:#090b13;border:1px solid #343749;color:white;border-radius:9px}
+textarea{min-height:75px;resize:vertical}
+.muted{color:var(--muted);font-size:13px}
+.row{display:flex;align-items:center;gap:10px}
+.between{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#7257d8,#d477bf);font-weight:bold;flex-shrink:0}
+.storybar{display:flex;gap:15px;overflow-x:auto;padding:10px 2px 17px}
+.story{min-width:65px;text-align:center;font-size:12px;cursor:pointer}
+.story .avatar{width:58px;height:58px;margin:auto auto 6px;border:3px solid #a18bff}
+.post-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.post-media{width:100%;max-height:650px;object-fit:contain;background:#05060a;border-radius:8px;margin:8px 0}
+.post-actions{display:flex;gap:17px;margin:8px 0}
+.post-actions button{background:none;border:0;color:#ddd;padding:6px 0}
+.post-actions button:hover{color:#b9a8ff}
+.post-text{white-space:pre-wrap;overflow-wrap:anywhere}
+.comment{padding:7px 0;border-top:1px solid var(--line);font-size:13px}
+.grid-posts{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.grid-posts img,.grid-posts video{width:100%;aspect-ratio:1;object-fit:cover;background:#222}
+.person{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 0;border-bottom:1px solid var(--line)}
+.auth{max-width:420px;margin:75px auto;padding:25px}
+.story-view{width:100%;max-height:65vh;object-fit:contain}
+.chatbox{height:350px;overflow:auto;border:1px solid var(--line);padding:12px;border-radius:10px;margin:10px 0}
+.bubble{max-width:80%;padding:10px;border-radius:12px;background:#25283b;margin:7px 0;overflow-wrap:anywhere}
+.bubble.mine{margin-left:auto;background:#5746a7}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#29283d;padding:12px 18px;border-radius:10px;z-index:30;display:none}
+@media(max-width:900px){.wrap{grid-template-columns:1fr;max-width:650px;margin:12px auto}aside.right{display:none}aside.left{position:fixed;bottom:0;left:0;right:0;z-index:15;margin:0;background:#10111a;border-top:1px solid var(--line)}aside.left .panel{margin:0;border:0;border-radius:0;padding:5px}nav{display:flex;justify-content:space-around}nav button{width:auto;padding:12px 10px;font-size:13px}#logout{display:none}main{padding-bottom:65px}header{height:56px}}
 </style>
 </head>
 <body>
 <header>
-<div class="logo">VYRO</div>
-<span id="headerUser">Social • Connect • Share</span>
+ <div class="logo">VYRO</div>
+ <span id="topName" class="muted">Your social world</span>
 </header>
 
 <section id="auth" class="panel auth">
-<h1 class="logo">VYRO</h1>
-<h2>Welcome to your world.</h2>
-<div id="message"></div>
-<div id="signupFields">
-<input id="name" placeholder="Your name">
-</div>
-<input id="email" type="email" placeholder="Email address">
-<input id="password" type="password" placeholder="Password">
-<button class="primary" id="authButton" style="width:100%">Create account</button>
-<p class="muted" id="switchText">Already have an account? <a href="#" id="switchAuth">Sign in</a></p>
-<p><a href="#" id="forgot" style="color:#b8aaff">Forgot password?</a></p>
+ <div class="logo">VYRO</div>
+ <h2 id="authTitle">Create your account</h2>
+ <p class="muted">Connect. Share. Discover.</p>
+ <div id="authError" class="muted"></div>
+ <div id="nameWrap"><input id="authName" placeholder="Full name"></div>
+ <input id="authEmail" type="email" placeholder="Email address">
+ <input id="authPassword" type="password" placeholder="Password">
+ <button class="primary" id="authSubmit" style="width:100%">Create account</button>
+ <p><a href="#" id="forgot">Forgot password?</a></p>
+ <p class="muted"><span id="authSwitchText">Already registered?</span> <a href="#" id="authSwitch">Sign in</a></p>
 </section>
 
-<div id="app" class="layout hidden">
-<aside>
-<div class="panel">
-<nav>
-<button data-page="feed" class="active">⌂ &nbsp; Home</button>
-<button data-page="explore">⌕ &nbsp; Explore people</button>
-<button data-page="profile">♙ &nbsp; My profile</button>
-</nav>
-<button class="secondary" id="logout" style="width:100%">Log out</button>
-</div>
+<div id="app" class="wrap hidden">
+<aside class="left">
+ <div class="panel">
+  <nav>
+   <button class="active" data-page="home">⌂ Home</button>
+   <button data-page="explore">⌕ Explore</button>
+   <button data-page="reels">▣ Reels</button>
+   <button data-page="messages">✉ Messages</button>
+   <button data-page="notifications">♡ Notifications</button>
+   <button data-page="saved">▤ Saved</button>
+   <button data-page="profile">♙ Profile</button>
+  </nav>
+  <button class="secondary" id="logout" style="width:100%">Log out</button>
+ </div>
 </aside>
 
-<main id="feed">
-<div id="feedPage">
-<div class="card">
-<h3>Create a post</h3>
-<textarea id="postText" placeholder="What's happening?"></textarea>
-<input id="postImage" placeholder="Image URL (optional, HTTPS)">
-<button class="primary" id="publish">Share post</button>
-</div>
-<div id="posts"><p class="muted">Loading your feed...</p></div>
-</div>
+<main>
+ <section id="homePage">
+  <div class="card">
+   <div class="between"><b>Stories</b><button class="secondary" id="addStory">＋ Add story</button></div>
+   <div id="stories" class="storybar"></div>
+  </div>
+  <div class="card">
+   <h3>Create post</h3>
+   <textarea id="newText" placeholder="What's happening?"></textarea>
+   <input id="newMedia" placeholder="Image or video URL (HTTPS)">
+   <select id="postType" style="width:100%;padding:10px;background:#090b13;color:white;border:1px solid #343749;border-radius:9px">
+    <option value="post">Photo / text post</option>
+    <option value="reel">Reel (video URL)</option>
+   </select>
+   <button class="primary" id="publish">Share</button>
+  </div>
+  <div id="feed"></div>
+ </section>
 
-<div id="explorePage" class="hidden">
-<div class="card">
-<h2>Explore people</h2>
-<input id="searchInput" placeholder="Search by name">
-<div id="people"></div>
-</div>
-</div>
+ <section id="explorePage" class="hidden">
+  <div class="card"><h2>Explore people</h2><input id="peopleSearch" placeholder="Search people by name"><div id="peopleResults"></div></div>
+  <div class="card"><h3>Discover posts</h3><div id="explorePosts"></div></div>
+ </section>
 
-<div id="profilePage" class="hidden">
-<div class="card" id="myProfile"></div>
-<div id="myPosts"></div>
-</div>
+ <section id="reelsPage" class="hidden">
+  <h2>Reels</h2><div id="reelFeed"></div>
+ </section>
+
+ <section id="messagesPage" class="hidden">
+  <div class="card"><h2>Messages</h2><input id="chatSearch" placeholder="Find a person to message"><div id="chatPeople"></div></div>
+  <div class="card hidden" id="chatPanel">
+   <h3 id="chatTitle">Conversation</h3>
+   <div class="chatbox" id="chatMessages"></div>
+   <div class="row"><input id="chatInput" placeholder="Write a message..."><button class="primary" id="sendMessage">Send</button></div>
+  </div>
+ </section>
+
+ <section id="notificationsPage" class="hidden"><div class="card"><h2>Notifications</h2><div id="notificationList"></div></div></section>
+
+ <section id="savedPage" class="hidden"><div class="card"><h2>Saved posts</h2><div id="savedPosts"></div></div></section>
+
+ <section id="profilePage" class="hidden">
+  <div class="card" id="profileBox"></div>
+  <div class="card"><h3>Posts</h3><div class="grid-posts" id="profilePosts"></div></div>
+ </section>
 </main>
 
-<aside>
-<div class="panel">
-<h3>About VYRO</h3>
-<p class="muted">Your space to connect, share and discover.</p>
-</div>
+<aside class="right">
+ <div class="panel">
+  <div class="row"><div class="avatar" id="myAvatar">V</div><div><b id="sideName">VYRO User</b><div class="muted" id="sideEmail"></div></div></div>
+  <hr style="border-color:#292c3b">
+  <b>About VYRO</b><p class="muted">A place to share your moments and connect with people.</p>
+ </div>
+ <div class="panel"><b>Suggestions</b><div id="suggestions"></div></div>
 </aside>
 </div>
+<div id="toast"></div>
 
 <script type="module">
-import {initializeApp} from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
-import {
- getAuth,onAuthStateChanged,createUserWithEmailAndPassword,
- signInWithEmailAndPassword,signOut,updateProfile,sendPasswordResetEmail
-} from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
-import {
- getFirestore,doc,setDoc,getDoc,collection,addDoc,
- query,orderBy,limit,onSnapshot,serverTimestamp,
- deleteDoc,getDocs,where
-} from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
+import{initializeApp}from"https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
+import{getAuth,onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,updateProfile,sendPasswordResetEmail}from"https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
+import{getFirestore,doc,setDoc,getDoc,addDoc,deleteDoc,collection,query,orderBy,limit,onSnapshot,getDocs,where,serverTimestamp}from"https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
 
 const firebaseConfig={
  apiKey:"AIzaSyD5U60XLyu34C9BTScx4e1RBLLVCEISFMU",
@@ -122,252 +155,186 @@ const firebaseConfig={
  messagingSenderId:"539610041652",
  appId:"1:539610041652:web:4cf9ff04f013437d56e961"
 };
-
-const app=initializeApp(firebaseConfig);
-const auth=getAuth(app);
-const db=getFirestore(app);
-let currentUser=null;
-let unsubscribePosts=null;
-let signupMode=true;
-let currentPage="feed";
-
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const initials=s=>esc((s||"V").trim().charAt(0).toUpperCase());
-const say=s=>$("message").textContent=s;
+let me=null,signup=true,activeChat=null,unsubs=[];
+const col=(...p)=>collection(db,...p),ref=(...p)=>doc(db,...p);
+function toast(s){$("toast").textContent=s;$("toast").style.display="block";setTimeout(()=>$("toast").style.display="none",2600)}
+function avatar(name){return `<div class="avatar">${esc((name||"V").trim()[0]?.toUpperCase()||"V")}</div>`}
+function validUrl(u){return !u||/^https:\/\/\S+$/i.test(u)}
+async function userInfo(uid){const s=await getDoc(ref("users",uid));return s.exists()?s.data():{name:"VYRO User"}}
+async function notify(uid,type,text,from){if(uid===me.uid)return;await addDoc(col("users",uid,"notifications"),{type,text,from,createdAt:serverTimestamp(),read:false})}
 
-$("switchAuth").onclick=e=>{
- e.preventDefault();
- signupMode=!signupMode;
- $("signupFields").classList.toggle("hidden",!signupMode);
- $("authButton").textContent=signupMode?"Create account":"Sign in";
- $("switchText").innerHTML=signupMode?
- 'Already have an account? <a href="#" id="switchAuth">Sign in</a>':
- 'New to VYRO? <a href="#" id="switchAuth">Create account</a>';
- $("switchAuth").onclick=e=>{e.preventDefault();$("switchAuth").dispatchEvent(new Event("click"))};
- say("");
-};
-
-$("authButton").onclick=async()=>{
- const email=$("email").value.trim();
- const password=$("password").value;
- const name=$("name").value.trim();
+$("authSwitch").onclick=e=>{e.preventDefault();signup=!signup;$("authTitle").textContent=signup?"Create your account":"Welcome back";$("authSubmit").textContent=signup?"Create account":"Sign in";$("nameWrap").classList.toggle("hidden",!signup);$("authSwitch").textContent=signup?"Sign in":"Create account";$("authSwitchText").textContent=signup?"Already registered?":"New to VYRO?";$("authError").textContent=""};
+$("authSubmit").onclick=async()=>{
  try{
-  say("Please wait...");
-  if(signupMode){
+  $("authError").textContent="Please wait...";
+  const email=$("authEmail").value.trim(),password=$("authPassword").value,name=$("authName").value.trim();
+  if(signup){
    if(!name)throw Error("Enter your name.");
-   const result=await createUserWithEmailAndPassword(auth,email,password);
-   await updateProfile(result.user,{displayName:name});
-   await setDoc(doc(db,"users",result.user.uid),{
-    uid:result.user.uid,name,email,bio:"",createdAt:serverTimestamp()
-   });
-  }else{
-   await signInWithEmailAndPassword(auth,email,password);
-  }
- }catch(e){say(e.message)}
+   const cr=await createUserWithEmailAndPassword(auth,email,password);
+   await updateProfile(cr.user,{displayName:name});
+   await setDoc(ref("users",cr.user.uid),{uid:cr.user.uid,name,email,bio:"",createdAt:serverTimestamp()});
+  }else await signInWithEmailAndPassword(auth,email,password);
+ }catch(e){$("authError").textContent=e.message}
 };
-
-$("forgot").onclick=async e=>{
- e.preventDefault();
- const email=$("email").value.trim();
- if(!email){say("Enter your email address first.");return}
- try{await sendPasswordResetEmail(auth,email);say("Password reset email sent.")}
- catch(e){say(e.message)}
-};
-
+$("forgot").onclick=async e=>{e.preventDefault();try{await sendPasswordResetEmail(auth,$("authEmail").value.trim());toast("Password reset email sent")}catch(x){toast(x.message)}};
 $("logout").onclick=()=>signOut(auth);
 
-onAuthStateChanged(auth,async user=>{
- currentUser=user;
- if(user){
-  $("auth").classList.add("hidden");
-  $("app").classList.remove("hidden");
-  $("headerUser").textContent=user.displayName||user.email;
-  try{
-   const profile=await getDoc(doc(db,"users",user.uid));
-   if(!profile.exists())await setDoc(doc(db,"users",user.uid),{
-    uid:user.uid,name:user.displayName||"VYRO User",email:user.email,bio:""
-   },{merge:true});
-  }catch(e){console.error(e)}
-  startFeed();
-  showPage("feed");
- }else{
-  if(unsubscribePosts)unsubscribePosts();
-  $("app").classList.add("hidden");
-  $("auth").classList.remove("hidden");
- }
+onAuthStateChanged(auth,async u=>{
+ me=u;
+ if(!u){$("auth").classList.remove("hidden");$("app").classList.add("hidden");unsubs.forEach(f=>f());unsubs=[];return}
+ $("auth").classList.add("hidden");$("app").classList.remove("hidden");
+ const us=ref("users",u.uid),snap=await getDoc(us);
+ if(!snap.exists())await setDoc(us,{uid:u.uid,name:u.displayName||"VYRO User",email:u.email,bio:"",createdAt:serverTimestamp()},{merge:true});
+ const p=await userInfo(u.uid);
+ $("topName").textContent=p.name;$("sideName").textContent=p.name;$("sideEmail").textContent=u.email;$("myAvatar").textContent=(p.name||"V")[0].toUpperCase();
+ loadFeed();loadStories();loadSuggestions();loadNotifications();show("home");
 });
 
-function startFeed(){
- if(unsubscribePosts)unsubscribePosts();
- const q=query(collection(db,"posts"),orderBy("createdAt","desc"),limit(50));
- unsubscribePosts=onSnapshot(q,snap=>{
-  $("posts").innerHTML="";
-  if(snap.empty){$("posts").innerHTML='<div class="card">No posts yet. Be the first to share something!</div>';return}
-  snap.forEach(d=>renderPost(d.id,d.data(),$("posts")));
- },e=>{$("posts").textContent="Feed error: "+e.message});
+function show(page){
+ document.querySelectorAll("main section").forEach(x=>x.classList.add("hidden"));
+ $(page+"Page").classList.remove("hidden");
+ document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+ if(page==="explore"){loadExplore();searchPeople("")}
+ if(page==="reels")loadReels();
+ if(page==="profile")loadProfile(me.uid,true);
+ if(page==="saved")loadSaved();
+ if(page==="messages")searchChatPeople("");
 }
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>show(b.dataset.page));
 
-async function renderPost(id,p,target){
- const userDoc=await getDoc(doc(db,"users",p.userId));
- const name=userDoc.exists()?userDoc.data().name:"VYRO User";
- const likeRef=doc(db,"posts",id,"likes",currentUser.uid);
- const likeSnap=await getDoc(likeRef);
- const likes=await getDocs(collection(db,"posts",id,"likes"));
- const comments=await getDocs(collection(db,"posts",id,"comments"));
- const card=document.createElement("article");
- card.className="card";
- card.innerHTML=`
- <div class="post-head">
-  <div class="avatar">${initials(name)}</div>
-  <div><b>${esc(name)}</b><div class="muted">${p.createdAt?.toDate?.().toLocaleString()||"Just now"}</div></div>
- </div>
- <p>${esc(p.text||"")}</p>
- ${p.imageUrl?`<img class="post-image" src="${esc(p.imageUrl)}" alt="Post image" loading="lazy" referrerpolicy="no-referrer">`:""}
- <div class="post-actions">
-  <button class="like">${likeSnap.exists()?"♥":"♡"} ${likes.size} Likes</button>
-  <button class="commentToggle">💬 ${comments.size} Comments</button>
-  ${p.userId===currentUser.uid?'<button class="delete">Delete</button>':""}
- </div>
- <div class="comments hidden">
-  <div class="commentList"></div>
-  <input class="commentInput" placeholder="Write a comment...">
-  <button class="primary sendComment">Comment</button>
- </div>`;
- card.querySelector(".like").onclick=async()=>{
-  try{
-   if((await getDoc(likeRef)).exists())await deleteDoc(likeRef);
-   else await setDoc(likeRef,{uid:currentUser.uid,createdAt:serverTimestamp()});
-   renderPost(id,p,target);
-  }catch(e){alert(e.message)}
- };
- card.querySelector(".commentToggle").onclick=async()=>{
-  const area=card.querySelector(".comments");
-  area.classList.toggle("hidden");
-  const list=card.querySelector(".commentList");
-  if(!area.classList.contains("hidden")){
-   const rows=await getDocs(query(collection(db,"posts",id,"comments"),orderBy("createdAt","asc")));
-   list.innerHTML=rows.docs.map(c=>`<div class="comment"><b>${esc(c.data().name||"User")}</b>: ${esc(c.data().text)}</div>`).join("")||'<p class="muted">No comments yet.</p>';
-  }
- };
- card.querySelector(".sendComment").onclick=async()=>{
-  const input=card.querySelector(".commentInput");
-  const text=input.value.trim();
-  if(!text)return;
-  try{
-   await addDoc(collection(db,"posts",id,"comments"),{
-    userId:currentUser.uid,name:currentUser.displayName||"VYRO User",
-    text,createdAt:serverTimestamp()
-   });
-   input.value="";
-   card.querySelector(".commentToggle").click();
-   card.querySelector(".commentToggle").click();
-  }catch(e){alert(e.message)}
- };
- const del=card.querySelector(".delete");
- if(del)del.onclick=async()=>{
-  if(confirm("Delete this post?")){
-   try{await deleteDoc(doc(db,"posts",id))}catch(e){alert(e.message)}
-  }
- };
- target.appendChild(card);
+async function loadFeed(){
+ const q=query(col("posts"),orderBy("createdAt","desc"),limit(60));
+ const unsub=onSnapshot(q,s=>{renderPosts(s.docs,$("feed"))},e=>toast(e.message));unsubs.push(unsub);
+}
+async function renderPosts(docs,target){
+ target.innerHTML="";
+ if(!docs.length){target.innerHTML='<div class="card">No posts yet. Share the first moment!</div>';return}
+ for(const d of docs)await postCard(d.id,d.data(),target);
+}
+async function postCard(id,p,target){
+ const owner=await userInfo(p.userId),likeRef=ref("posts",id,"likes",me.uid),liked=await getDoc(likeRef);
+ const likes=await getDocs(col("posts",id,"likes"));
+ const comments=await getDocs(query(col("posts",id,"comments"),orderBy("createdAt","asc")));
+ const savedRef=ref("users",me.uid,"saved",id),saved=await getDoc(savedRef);
+ const el=document.createElement("article");el.className="card";
+ const media=p.mediaUrl?(/^video|reel/.test(p.type||"")?`<video class="post-media" controls src="${esc(p.mediaUrl)}"></video>`:`<img class="post-media" src="${esc(p.mediaUrl)}" alt="Post image">`):"";
+ el.innerHTML=`<div class="post-head">${avatar(owner.name)}<div><b>${esc(owner.name)}</b><div class="muted">${p.createdAt?.toDate?.().toLocaleString()||"Just now"}</div></div><button class="secondary profileLink" style="margin-left:auto">Profile</button></div>
+ <div class="post-text">${esc(p.text||"")}</div>${media}
+ <div class="post-actions"><button class="like">${liked.exists()?"♥":"♡"} ${likes.size}</button><button class="showComments">💬 ${comments.size}</button><button class="save">${saved.exists()?"▣ Saved":"▢ Save"}</button></div>
+ <div class="commentArea hidden"><div class="commentList">${comments.docs.map(c=>`<div class="comment"><b>${esc(c.data().name)}</b> ${esc(c.data().text)}</div>`).join("")}</div><div class="row"><input class="commentInput" placeholder="Add a comment..."><button class="primary sendComment">Send</button></div></div>`;
+ el.querySelector(".profileLink").onclick=()=>{show("profile");loadProfile(p.userId,false)};
+ el.querySelector(".like").onclick=async()=>{try{if((await getDoc(likeRef)).exists())await deleteDoc(likeRef);else{await setDoc(likeRef,{uid:me.uid,createdAt:serverTimestamp()});await notify(p.userId,"like","liked your post",me.uid)}postCard(id,p,target)}catch(e){toast(e.message)}};
+ el.querySelector(".showComments").onclick=()=>el.querySelector(".commentArea").classList.toggle("hidden");
+ el.querySelector(".sendComment").onclick=async()=>{const input=el.querySelector(".commentInput"),text=input.value.trim();if(!text)return;try{const info=await userInfo(me.uid);await addDoc(col("posts",id,"comments"),{userId:me.uid,name:info.name,text,createdAt:serverTimestamp()});await notify(p.userId,"comment","commented on your post",me.uid);postCard(id,p,target)}catch(e){toast(e.message)}};
+ el.querySelector(".save").onclick=async()=>{try{if((await getDoc(savedRef)).exists())await deleteDoc(savedRef);else await setDoc(savedRef,{postId:id,createdAt:serverTimestamp()});postCard(id,p,target)}catch(e){toast(e.message)}};
+ target.appendChild(el);
 }
 
 $("publish").onclick=async()=>{
- const text=$("postText").value.trim();
- const imageUrl=$("postImage").value.trim();
- if(!text&&!imageUrl){alert("Write something or add an image URL.");return}
- if(imageUrl&&!/^https:\/\//i.test(imageUrl)){alert("Image URL must start with https://");return}
+ const text=$("newText").value.trim(),url=$("newMedia").value.trim(),type=$("postType").value;
+ if(!text&&!url)return toast("Write something or add a media URL");
+ if(!validUrl(url))return toast("Use an HTTPS URL");
+ if(type==="reel"&&!url)return toast("A Reel needs a video URL");
  try{
-  $("publish").disabled=true;
-  await addDoc(collection(db,"posts"),{
-   userId:currentUser.uid,text,imageUrl,
-   createdAt:serverTimestamp()
-  });
-  $("postText").value="";
-  $("postImage").value="";
- }catch(e){alert("Could not publish: "+e.message)}
- finally{$("publish").disabled=false}
+  await addDoc(col("posts"),{userId:me.uid,text,mediaUrl:url,type,createdAt:serverTimestamp()});
+  $("newText").value="";$("newMedia").value="";toast("Post shared!");
+ }catch(e){toast(e.message)}
 };
 
-function showPage(page){
- currentPage=page;
- ["feedPage","explorePage","profilePage"].forEach(id=>$(id).classList.add("hidden"));
- $(page+"Page").classList.remove("hidden");
- document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
- if(page==="profile")loadProfile();
- if(page==="explore")searchPeople("");
+async function loadStories(){
+ const q=query(col("stories"),orderBy("createdAt","desc"),limit(40));
+ const unsub=onSnapshot(q,s=>{
+  $("stories").innerHTML=avatarStory(me.uid,"Your story",true);
+  s.docs.forEach(d=>{const x=d.data();if(x.expiresAt?.toDate&&x.expiresAt.toDate()<new Date())return;$("stories").innerHTML+=avatarStory(x.userId,x.name,false,d.id,x.mediaUrl)});
+  document.querySelectorAll("[data-story]").forEach(b=>b.onclick=()=>viewStory(b.dataset.story));
+ });unsubs.push(unsub);
 }
-document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>showPage(b.dataset.page));
-
-async function loadProfile(){
- const ref=doc(db,"users",currentUser.uid);
- const snap=await getDoc(ref);
- const p=snap.data()||{};
- const following=await getDocs(collection(db,"users",currentUser.uid,"following"));
- const followers=await getDocs(collection(db,"users",currentUser.uid,"followers"));
- $("myProfile").innerHTML=`
- <h2>My profile</h2>
- <h3>${esc(p.name||currentUser.displayName||"VYRO User")}</h3>
- <p class="muted">${esc(currentUser.email)}</p>
- <p>${esc(p.bio||"No bio yet.")}</p>
- <p>${followers.size} Followers · ${following.size} Following</p>
- <input id="editName" placeholder="Change your name" value="${esc(p.name||"")}">
- <input id="editBio" placeholder="Write a short bio" value="${esc(p.bio||"")}">
- <button class="primary" id="saveProfile">Save profile</button>`;
- $("saveProfile").onclick=async()=>{
-  const name=$("editName").value.trim();
-  const bio=$("editBio").value.trim();
-  if(!name){alert("Name cannot be empty.");return}
-  try{
-   await setDoc(ref,{name,bio},{merge:true});
-   await updateProfile(currentUser,{displayName:name});
-   $("headerUser").textContent=name;
-   loadProfile();
-  }catch(e){alert(e.message)}
- };
- $("myPosts").innerHTML="<h3>Your posts</h3>";
- const posts=await getDocs(query(collection(db,"posts"),where("userId","==",currentUser.uid)));
- posts.forEach(d=>renderPost(d.id,d.data(),$("myPosts")));
+function avatarStory(uid,name,own,id="",url=""){return `<div class="story" ${id?`data-story="${esc(id)}"`:""}>${avatar(name)}<span>${esc(name)}</span></div>`}
+$("addStory").onclick=async()=>{
+ const url=prompt("Paste a public HTTPS image or video URL for your story:");
+ if(!url)return;if(!validUrl(url))return toast("Use HTTPS URL");
+ try{const u=await userInfo(me.uid);await addDoc(col("stories"),{userId:me.uid,name:u.name,mediaUrl:url,createdAt:serverTimestamp(),expiresAt:new Date(Date.now()+86400000)});toast("Story added")}catch(e){toast(e.message)}
+};
+async function viewStory(id){
+ const s=await getDoc(ref("stories",id));if(!s.exists())return;
+ const x=s.data();const isVideo=/\.(mp4|webm|mov)(\?|$)/i.test(x.mediaUrl);
+ const win=window.open("","_blank","width=500,height=700");
+ if(win)win.document.write(`<body style="background:#080910;color:white;text-align:center;font-family:Arial"><h2>${esc(x.name)}</h2>${isVideo?`<video controls autoplay style="max-width:95%;max-height:80vh" src="${esc(x.mediaUrl)}"></video>`:`<img style="max-width:95%;max-height:80vh" src="${esc(x.mediaUrl)}">`}</body>`);
 }
-
-$("searchInput").oninput=e=>searchPeople(e.target.value.trim());
 
 async function searchPeople(term){
- const area=$("people");
- area.innerHTML='<p class="muted">Searching...</p>';
+ const box=$("peopleResults");box.innerHTML="Searching...";
  try{
-  const snap=await getDocs(collection(db,"users"));
-  area.innerHTML="";
-  let count=0;
-  snap.forEach(d=>{
-   const p=d.data();
-   if(d.id===currentUser.uid)return;
-   if(term&&!String(p.name||"").toLowerCase().includes(term.toLowerCase()))return;
-   count++;
-   const row=document.createElement("div");
-   row.className="panel profile-line";
-   row.innerHTML=`<div><b>${esc(p.name||"VYRO User")}</b><div class="muted">${esc(p.bio||"")}</div></div><button class="secondary follow">Follow</button>`;
-   const btn=row.querySelector(".follow");
-   const followingRef=doc(db,"users",currentUser.uid,"following",d.id);
-   const followerRef=doc(db,"users",d.id,"followers",currentUser.uid);
-   getDoc(followingRef).then(s=>{btn.textContent=s.exists()?"Following":"Follow"});
-   btn.onclick=async()=>{
-    try{
-     if((await getDoc(followingRef)).exists()){
-      await deleteDoc(followingRef);await deleteDoc(followerRef);btn.textContent="Follow";
-     }else{
-      await setDoc(followingRef,{uid:d.id,createdAt:serverTimestamp()});
-      await setDoc(followerRef,{uid:currentUser.uid,createdAt:serverTimestamp()});
-      btn.textContent="Following";
-     }
-    }catch(e){alert(e.message)}
+  const s=await getDocs(query(col("users"),limit(80)));box.innerHTML="";
+  for(const d of s.docs){const p=d.data();if(d.id===me.uid||!String(p.name||"").toLowerCase().includes(term.toLowerCase()))continue;
+   const following=await getDoc(ref("users",me.uid,"following",d.id));
+   const row=document.createElement("div");row.className="person";
+   row.innerHTML=`<div class="row">${avatar(p.name)}<div><b>${esc(p.name)}</b><div class="muted">${esc(p.bio||"")}</div></div></div><button class="secondary">${following.exists()?"Following":"Follow"}</button>`;
+   row.querySelector("button").onclick=async e=>{
+    const f=ref("users",me.uid,"following",d.id),r=ref("users",d.id,"followers",me.uid);
+    try{if((await getDoc(f)).exists()){await deleteDoc(f);await deleteDoc(r);e.target.textContent="Follow"}else{await setDoc(f,{uid:d.id,createdAt:serverTimestamp()});await setDoc(r,{uid:me.uid,createdAt:serverTimestamp()});await notify(d.id,"follow","started following you",me.uid);e.target.textContent="Following"} }catch(x){toast(x.message)}
    };
-   area.appendChild(row);
-  });
-  if(!count)area.textContent="No users found.";
- }catch(e){area.textContent="Search error: "+e.message}
+   box.appendChild(row);
+  }
+  if(!box.children.length)box.textContent="No people found.";
+ }catch(e){box.textContent=e.message}
 }
+$("peopleSearch").oninput=e=>searchPeople(e.target.value.trim());
+async function loadExplore(){
+ const s=await getDocs(query(col("posts"),orderBy("createdAt","desc"),limit(30)));
+ const box=$("explorePosts");box.innerHTML="";
+ for(const d of s.docs){const p=d.data();if(p.mediaUrl){const img=document.createElement("img");img.src=p.mediaUrl;img.className="post-media";img.style.maxHeight="240px";box.appendChild(img)}}
+}
+async function loadReels(){
+ const s=await getDocs(query(col("posts"),where("type","==","reel"),limit(30)));
+ await renderPosts(s.docs,$("reelFeed"));
+}
+
+async function loadProfile(uid,own){
+ const p=await userInfo(uid),followers=await getDocs(col("users",uid,"followers")),following=await getDocs(col("users",uid,"following"));
+ const box=$("profileBox");
+ box.innerHTML=`<div class="row">${avatar(p.name)}<div><h2>${esc(p.name)}</h2><div class="muted">${esc(p.email||"")}</div></div></div><p>${esc(p.bio||"")}</p><p>${followers.size} followers · ${following.size} following</p>${own?`<input id="bioEdit" placeholder="Update your bio" value="${esc(p.bio||"")}"><button class="primary" id="saveBio">Save bio</button>`:`<button class="secondary" id="profileFollow">Follow / Unfollow</button>`}`;
+ if(own)$("saveBio").onclick=async()=>{await setDoc(ref("users",uid),{bio:$("bioEdit").value.trim()},{merge:true});toast("Bio updated");loadProfile(uid,true)};
+ else $("profileFollow").onclick=async()=>{const f=ref("users",me.uid,"following",uid),r=ref("users",uid,"followers",me.uid);if((await getDoc(f)).exists()){await deleteDoc(f);await deleteDoc(r)}else{await setDoc(f,{uid,createdAt:serverTimestamp()});await setDoc(r,{uid:me.uid,createdAt:serverTimestamp()});await notify(uid,"follow","started following you",me.uid)}loadProfile(uid,false)};
+ const posts=await getDocs(query(col("posts"),where("userId","==",uid),orderBy("createdAt","desc")));
+ $("profilePosts").innerHTML="";
+ for(const d of posts.docs){const p=d.data();if(p.mediaUrl){const img=document.createElement("img");img.src=p.mediaUrl;$("profilePosts").appendChild(img)}else{const div=document.createElement("div");div.style.cssText="background:#25283b;padding:20px;overflow-wrap:anywhere";div.textContent=p.text;$("profilePosts").appendChild(div)}}
+}
+
+async function loadSuggestions(){searchPeople("").catch(()=>{})}
+async function loadSaved(){
+ const s=await getDocs(col("users",me.uid,"saved"));const box=$("savedPosts");box.innerHTML="";
+ for(const d of s.docs){const p=await getDoc(ref("posts",d.id));if(p.exists())await postCard(p.id,p.data(),box)}
+ if(!box.children.length)box.textContent="No saved posts yet.";
+}
+
+async function loadNotifications(){
+ const q=query(col("users",me.uid,"notifications"),orderBy("createdAt","desc"),limit(50));
+ const unsub=onSnapshot(q,s=>{$("notificationList").innerHTML=s.docs.map(d=>`<div class="person">${esc(d.data().text)} <span class="muted">${d.data().createdAt?.toDate?.().toLocaleString()||""}</span></div>`).join("")||"No notifications yet."});unsubs.push(unsub);
+}
+
+async function searchChatPeople(term){
+ const s=await getDocs(query(col("users"),limit(80)));const box=$("chatPeople");box.innerHTML="";
+ for(const d of s.docs){if(d.id===me.uid)continue;const p=d.data();if(!String(p.name||"").toLowerCase().includes(term.toLowerCase()))continue;
+  const b=document.createElement("button");b.className="secondary";b.style.margin="5px";b.textContent=p.name||"User";b.onclick=()=>openChat(d.id,p.name);box.appendChild(b)
+ }
+}
+$("chatSearch").oninput=e=>searchChatPeople(e.target.value.trim());
+function chatId(a,b){return[a,b].sort().join("_")}
+async function openChat(uid,name){
+ activeChat={uid,id:chatId(me.uid,uid)};$("chatPanel").classList.remove("hidden");$("chatTitle").textContent="Chat with "+name;
+ const chatRef=ref("chats",activeChat.id);
+ await setDoc(chatRef,{participants:[me.uid,uid],updatedAt:serverTimestamp()},{merge:true});
+ const q=query(col("chats",activeChat.id,"messages"),orderBy("createdAt","asc"),limit(100));
+ onSnapshot(q,s=>{$("chatMessages").innerHTML="";s.docs.forEach(d=>{const m=d.data(),el=document.createElement("div");el.className="bubble "+(m.from===me.uid?"mine":"");el.textContent=m.text;$("chatMessages").appendChild(el)});$("chatMessages").scrollTop=$("chatMessages").scrollHeight});
+}
+$("sendMessage").onclick=async()=>{
+ const text=$("chatInput").value.trim();if(!text||!activeChat)return;
+ try{await addDoc(col("chats",activeChat.id,"messages"),{from:me.uid,to:activeChat.uid,text,createdAt:serverTimestamp()});await setDoc(ref("chats",activeChat.id),{participants:[me.uid,activeChat.uid],updatedAt:serverTimestamp()},{merge:true});await notify(activeChat.uid,"message","sent you a message",me.uid);$("chatInput").value=""}catch(e){toast(e.message)}
+};
 </script>
 </body>
 </html>
