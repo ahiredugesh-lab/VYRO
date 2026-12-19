@@ -3,33 +3,33 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#090a0f">
+<meta name="description" content="VYRO — Share your world with everyone.">
 <title>VYRO — Share Your World</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#090a0f;--panel:#11131b;--border:#252735;--text:#f5f5fa;--muted:#9699aa;--accent:#a78bfa}
+:root{--bg:#090a0f;--panel:#12141d;--border:#282a38;--text:#f5f5fa;--muted:#9699aa;--accent:#a78bfa}
 body{background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
 button,input,textarea{font:inherit}
 button{cursor:pointer}
-.layout{display:grid;grid-template-columns:230px minmax(0,620px) 290px;gap:35px;max-width:1250px;margin:auto;padding:24px}
-.sidebar{height:calc(100vh - 48px);position:sticky;top:24px;border-right:1px solid var(--border);padding-right:20px}
+.layout{display:grid;grid-template-columns:220px minmax(0,620px) 270px;gap:30px;max-width:1200px;margin:auto;padding:24px}
+.sidebar{height:calc(100vh - 48px);position:sticky;top:24px;border-right:1px solid var(--border);padding-right:18px}
 .logo{font-size:32px;font-weight:900;letter-spacing:2px;margin:10px 0 38px;background:linear-gradient(90deg,#a78bfa,#55d6ff);background-clip:text;color:transparent}
 .nav button{display:flex;align-items:center;gap:15px;width:100%;padding:15px 12px;border:0;background:none;color:var(--text);font-size:16px;text-align:left;border-radius:12px;margin-bottom:7px}
 .nav button:hover,.nav button.active{background:#202130}
-.nav span{font-size:21px;width:25px}
-.create-nav{margin-top:25px!important;background:#a78bfa!important;color:#090a0f!important;font-weight:bold!important;justify-content:center}
+.nav button span:first-child{font-size:22px;width:25px}
+.nav .create-nav{margin-top:25px;background:var(--accent);color:#090a0f;font-weight:bold;justify-content:center}
 .main{min-width:0}
 .stories{display:flex;gap:17px;overflow-x:auto;padding:14px 4px 24px}
 .story{flex:0 0 65px;text-align:center;font-size:12px;color:var(--muted)}
-.story img{width:62px;height:62px;border-radius:50%;object-fit:cover;padding:3px;border:2px solid #a78bfa;margin-bottom:6px}
+.story img{width:62px;height:62px;border-radius:50%;object-fit:cover;padding:3px;border:2px solid var(--accent);margin-bottom:6px}
 .story p{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .post{background:var(--panel);border:1px solid var(--border);border-radius:17px;margin-bottom:22px;overflow:hidden}
 .post-head{display:flex;align-items:center;padding:14px;gap:11px}
-.avatar{width:38px;height:38px;border-radius:50%;object-fit:cover}
+.avatar{width:40px;height:40px;border-radius:50%;object-fit:cover}
 .username{font-weight:bold;font-size:14px}
 .location{font-size:12px;color:var(--muted);margin-top:4px}
-.more{margin-left:auto;background:none;color:var(--text);border:0;font-size:22px}
 .post-image{width:100%;max-height:650px;object-fit:cover;display:block;background:#202130}
 .post-actions{display:flex;gap:18px;padding:13px 14px}
 .action{border:0;background:none;color:var(--text);font-size:25px}
@@ -38,31 +38,31 @@ button{cursor:pointer}
 .post-info{padding:0 14px 16px;font-size:14px}
 .likes{font-weight:bold;margin-bottom:9px}
 .caption{line-height:1.5}
-.comments{color:var(--muted);margin-top:8px}
+.comments{color:var(--muted);margin-top:8px;line-height:1.8}
 .comment-row{display:flex;gap:8px;margin-top:12px}
-.comment-row input{flex:1;background:transparent;border:0;color:white;outline:none}
+.comment-row input{flex:1;min-width:0;background:transparent;border:0;color:white;outline:none}
 .comment-row button{background:none;border:0;color:var(--accent);font-weight:bold}
 .right{padding-top:20px}
-.profile-mini,.suggestion{display:flex;align-items:center;gap:12px;margin-bottom:25px}
+.profile-mini,.suggestion{display:flex;align-items:center;gap:12px;margin-bottom:24px}
 .profile-mini img,.suggestion img{width:43px;height:43px;border-radius:50%;object-fit:cover}
 .muted{color:var(--muted);font-size:12px;margin-top:4px}
 .section-title{font-size:14px;color:var(--muted);font-weight:bold;margin-bottom:18px}
 .suggestion button{margin-left:auto;background:none;border:0;color:var(--accent);font-weight:bold}
 .footer{color:#656879;font-size:11px;line-height:2;margin-top:35px}
-.overlay{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;padding:18px;z-index:10}
+.overlay{position:fixed;inset:0;background:#000c;display:none;align-items:center;justify-content:center;padding:18px;z-index:10}
 .modal{width:100%;max-width:440px;background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:22px}
 .modal h2{margin-bottom:18px}
-.modal input,.modal textarea{width:100%;background:#090a0f;border:1px solid var(--border);border-radius:10px;padding:13px;color:white;margin-bottom:13px;outline:none}
+.close{float:right;background:none;border:0;color:white;font-size:23px}
+.modal input,.modal textarea{width:100%;background:#090a0f;border:1px solid var(--border);border-radius:10px;padding:13px;color:white;margin-bottom:13px}
 .modal textarea{min-height:90px;resize:vertical}
 .primary{width:100%;border:0;background:var(--accent);color:#090a0f;padding:13px;border-radius:10px;font-weight:bold}
-.close{float:right;background:none;border:0;color:white;font-size:23px}
 .page-title{font-size:25px;margin:20px 0}
 .grid-posts{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
 .grid-posts img{width:100%;aspect-ratio:1;object-fit:cover}
 .empty{text-align:center;color:var(--muted);padding:60px 15px}
 .searchbox{width:100%;padding:15px;background:var(--panel);border:1px solid var(--border);border-radius:12px;color:white;margin:15px 0}
 .mobile-nav{display:none}
-@media(max-width:1050px){.layout{grid-template-columns:75px minmax(0,620px);gap:22px}.sidebar{padding-right:10px}.logo{font-size:20px}.nav button{justify-content:center}.nav button .nav-label{display:none}.right{display:none}}
+@media(max-width:1000px){.layout{grid-template-columns:75px minmax(0,620px);gap:20px}.sidebar{padding-right:10px}.logo{font-size:20px}.nav button{justify-content:center}.nav-label{display:none}.right{display:none}}
 @media(max-width:650px){.layout{display:block;padding:0 0 75px}.sidebar{height:auto;position:static;border:0;padding:10px 15px}.logo{margin:5px 0;font-size:27px}.nav{display:none}.right{display:none}.stories{padding:12px}.post{border-radius:0;border-left:0;border-right:0}.mobile-nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:space-around;background:#11131bf5;border-top:1px solid var(--border);padding:12px 5px;z-index:5}.mobile-nav button{border:0;background:none;color:white;font-size:23px}.post-image{max-height:520px}}
 </style>
 </head>
@@ -77,16 +77,18 @@ button{cursor:pointer}
 <button onclick="openCreate()" class="create-nav"><span>＋</span><span class="nav-label">Create post</span></button>
 </nav>
 </aside>
+
 <main class="main">
 <div id="content">
 <div class="stories" id="stories"></div>
 <div id="feed"></div>
 </div>
 </main>
+
 <aside class="right">
 <div class="profile-mini">
-<img id="side-avatar" src="https://i.pravatar.cc/100?img=12">
-<div><b id="side-name">Your profile</b><div class="muted">Welcome to VYRO</div></div>
+<img id="side-avatar" src="https://i.pravatar.cc/100?img=12" alt="Profile">
+<div><b>Your profile</b><div class="muted">Welcome to VYRO</div></div>
 </div>
 <div class="section-title">SUGGESTED FOR YOU</div>
 <div id="suggestions"></div>
@@ -118,55 +120,173 @@ const sample=[
 {user:"sarah",img:"https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=900",caption:"A little escape from the ordinary 🌊",likes:96},
 {user:"michael",img:"https://images.unsplash.com/photo-1500534623283-312aade485b7?w=900",caption:"Chasing new adventures.",likes:204}
 ];
-let posts=JSON.parse(localStorage.getItem("vyro_posts")||"null")||sample.map((p,i)=>({...p,id:i,liked:false,saved:false,comments:[]}));
-let following=JSON.parse(localStorage.getItem("vyro_following")||"[]");
+
+function load(key,fallback){
+try{
+const value=localStorage.getItem(key);
+return value?JSON.parse(value):fallback;
+}catch{return fallback}
+}
+
+let posts=load("vyro_posts",null);
+if(!posts)posts=sample.map((p,i)=>({...p,id:i,liked:false,saved:false,comments:[]}));
+let following=load("vyro_following",[]);
 const people=["alex","sarah","michael","emma","james"];
-const avatar=name=>"https://i.pravatar.cc/100?u="+encodeURIComponent(name);
-function persist(){localStorage.setItem("vyro_posts",JSON.stringify(posts));localStorage.setItem("vyro_following",JSON.stringify(following))}
-function stories(){document.getElementById("stories").innerHTML=["Your story","alex","sarah","emma","james","maria"].map((n,i)=>`<div class="story"><img src="${avatar(n)}"><p>${n}</p></div>`).join("")}
+
+function avatar(name){
+return "https://i.pravatar.cc/100?u="+encodeURIComponent(name);
+}
+function persist(){
+try{
+localStorage.setItem("vyro_posts",JSON.stringify(posts));
+localStorage.setItem("vyro_following",JSON.stringify(following));
+}catch(e){alert("Browser storage is full. Try a smaller image.");}
+}
+function esc(s){
+return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function stories(){
+const el=document.getElementById("stories");
+if(!el)return;
+el.innerHTML=["Your story","alex","sarah","emma","james","maria"].map(n=>`
+<div class="story">
+<img src="${avatar(n)}" alt="">
+<p>${esc(n)}</p>
+</div>`).join("");
+}
 function renderFeed(){
-document.getElementById("feed").innerHTML=posts.slice().reverse().map(p=>`
+const el=document.getElementById("feed");
+if(!el)return;
+el.innerHTML=posts.slice().reverse().map(p=>`
 <article class="post">
-<div class="post-head"><img class="avatar" src="${avatar(p.user)}"><div><div class="username">${esc(p.user)}</div><div class="location">VYRO community</div></div><button class="more">···</button></div>
-<img class="post-image" src="${esc(p.img)}" alt="Post image" onerror="this.style.display='none'">
+<div class="post-head">
+<img class="avatar" src="${avatar(p.user)}" alt="">
+<div><div class="username">${esc(p.user)}</div><div class="location">VYRO community</div></div>
+</div>
+<img class="post-image" src="${esc(p.img)}" alt="Post image">
 <div class="post-actions">
 <button class="action ${p.liked?'liked':''}" onclick="likePost(${p.id})">${p.liked?'♥':'♡'}</button>
 <button class="action" onclick="focusComment(${p.id})">♧</button>
 <button class="action save" onclick="savePost(${p.id})">${p.saved?'🔖':'♧'}</button>
 </div>
-<div class="post-info"><div class="likes">${p.likes} likes</div><div class="caption"><b>${esc(p.user)}</b> ${esc(p.caption)}</div>
+<div class="post-info">
+<div class="likes">${p.likes} likes</div>
+<div class="caption"><b>${esc(p.user)}</b> ${esc(p.caption)}</div>
 <div class="comments">${(p.comments||[]).map(c=>`<p><b>You</b> ${esc(c)}</p>`).join("")}</div>
-<div class="comment-row"><input id="comment-${p.id}" placeholder="Add a comment..."><button onclick="addComment(${p.id})">Post</button></div>
-</div></article>`).join("")||'<div class="empty">No posts yet. Share your first moment!</div>';
+<div class="comment-row">
+<input id="comment-${p.id}" placeholder="Add a comment...">
+<button onclick="addComment(${p.id})">Post</button>
+</div>
+</div>
+</article>`).join("")||'<div class="empty">No posts yet. Share your first moment!</div>';
 }
-function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function likePost(id){let p=posts.find(x=>x.id===id);if(!p)return;p.liked=!p.liked;p.likes+=p.liked?1:-1;persist();renderFeed()}
-function savePost(id){let p=posts.find(x=>x.id===id);if(!p)return;p.saved=!p.saved;persist();renderFeed()}
-function addComment(id){let p=posts.find(x=>x.id===id),el=document.getElementById("comment-"+id);if(el.value.trim()){p.comments.push(el.value.trim());persist();renderFeed()}}
-function focusComment(id){document.getElementById("comment-"+id)?.focus()}
-function openCreate(){document.getElementById("create-modal").style.display="flex"}
-function closeCreate(){document.getElementById("create-modal").style.display="none"}
+function likePost(id){
+const p=posts.find(x=>x.id===id);
+if(!p)return;
+p.liked=!p.liked;
+p.likes+=p.liked?1:-1;
+persist();renderFeed();
+}
+function savePost(id){
+const p=posts.find(x=>x.id===id);
+if(!p)return;
+p.saved=!p.saved;
+persist();renderFeed();
+}
+function addComment(id){
+const p=posts.find(x=>x.id===id);
+const input=document.getElementById("comment-"+id);
+if(p&&input&&input.value.trim()){
+p.comments.push(input.value.trim());
+persist();renderFeed();
+}
+}
+function focusComment(id){
+const input=document.getElementById("comment-"+id);
+if(input)input.focus();
+}
+function openCreate(){
+document.getElementById("create-modal").style.display="flex";
+}
+function closeCreate(){
+document.getElementById("create-modal").style.display="none";
+}
 function createPost(){
-let file=document.getElementById("image-file").files[0],url=document.getElementById("image-url").value.trim(),caption=document.getElementById("caption").value.trim();
-if(file){let reader=new FileReader();reader.onload=()=>finishPost(reader.result,caption);reader.readAsDataURL(file)}
-else if(url){finishPost(url,caption)}
-else alert("Please choose an image or enter an image URL.");
+const file=document.getElementById("image-file").files[0];
+const url=document.getElementById("image-url").value.trim();
+const caption=document.getElementById("caption").value.trim();
+if(file){
+if(file.size>3*1024*1024){
+alert("Please choose an image smaller than 3 MB.");
+return;
+}
+const reader=new FileReader();
+reader.onload=()=>finishPost(reader.result,caption);
+reader.readAsDataURL(file);
+}else if(url){
+finishPost(url,caption);
+}else{
+alert("Please choose an image or enter an image URL.");
+}
 }
 function finishPost(img,caption){
-posts.push({id:Date.now(),user:"you",img,caption,likes:0,liked:false,saved:false,comments:[]});persist();document.getElementById("image-url").value="";document.getElementById("image-file").value="";document.getElementById("caption").value="";closeCreate();showHome();
+posts.push({id:Date.now(),user:"you",img,caption,likes:0,liked:false,saved:false,comments:[]});
+persist();
+document.getElementById("image-url").value="";
+document.getElementById("image-file").value="";
+document.getElementById("caption").value="";
+closeCreate();
+showHome();
 }
-function showHome(){document.getElementById("content").innerHTML='<div class="stories" id="stories"></div><div id="feed"></div>';stories();renderFeed()}
+function showHome(){
+document.getElementById("content").innerHTML='<div class="stories" id="stories"></div><div id="feed"></div>';
+stories();renderFeed();
+}
 function showExplore(){
-document.getElementById("content").innerHTML='<h2 class="page-title">Explore</h2><input class="searchbox" id="search" placeholder="Search people..." oninput="searchPeople(this.value)"><div id="explore-results"></div><div class="grid-posts">'+posts.map(p=>`<img src="${esc(p.img)}">`).join("")+'</div>';
+document.getElementById("content").innerHTML=`
+<h2 class="page-title">Explore</h2>
+<input class="searchbox" id="search" placeholder="Search people..." oninput="searchPeople(this.value)">
+<div id="explore-results"></div>
+<div class="grid-posts">${posts.map(p=>`<img src="${esc(p.img)}" alt="">`).join("")}</div>`;
 searchPeople("");
 }
-function searchPeople(q){let result=people.filter(n=>n.includes(q.toLowerCase()));let el=document.getElementById("explore-results");if(el)el.innerHTML=result.map(n=>`<p style="padding:10px"><img class="avatar" src="${avatar(n)}" style="vertical-align:middle"> ${n}</p>`).join("")}
-function showProfile(){
-document.getElementById("content").innerHTML=`<h2 class="page-title">Your profile</h2><div style="display:flex;gap:20px;align-items:center;padding:20px 0"><img class="avatar" style="width:80px;height:80px" src="${avatar("you")}"><div><b>you</b><p class="muted">${posts.filter(p=>p.user==="you").length} posts · ${following.length} following</p></div></div><div class="grid-posts">${posts.filter(p=>p.user==="you").map(p=>`<img src="${esc(p.img)}">`).join("")}</div>`;
+function searchPeople(q){
+const el=document.getElementById("explore-results");
+if(!el)return;
+const result=people.filter(n=>n.includes(q.toLowerCase()));
+el.innerHTML=result.map(n=>`
+<p style="padding:10px">
+<img class="avatar" src="${avatar(n)}" style="vertical-align:middle" alt="">
+${esc(n)}
+</p>`).join("")||'<p class="muted">No people found.</p>';
 }
-function renderSuggestions(){document.getElementById("suggestions").innerHTML=people.map(n=>`<div class="suggestion"><img src="${avatar(n)}"><div><b>${n}</b><div class="muted">Suggested for you</div></div><button onclick="toggleFollow('${n}')">${following.includes(n)?"Following":"Follow"}</button></div>`).join("")}
-function toggleFollow(n){following=following.includes(n)?following.filter(x=>x!==n):[...following,n];persist();renderSuggestions()}
-stories();renderFeed();renderSuggestions();
+function showProfile(){
+const mine=posts.filter(p=>p.user==="you");
+document.getElementById("content").innerHTML=`
+<h2 class="page-title">Your profile</h2>
+<div style="display:flex;gap:20px;align-items:center;padding:20px 0">
+<img class="avatar" style="width:80px;height:80px" src="${avatar("you")}" alt="">
+<div><b>you</b><p class="muted">${mine.length} posts · ${following.length} following</p></div>
+</div>
+<div class="grid-posts">${mine.map(p=>`<img src="${esc(p.img)}" alt="">`).join("")}</div>`;
+}
+function renderSuggestions(){
+const el=document.getElementById("suggestions");
+if(!el)return;
+el.innerHTML=people.map(n=>`
+<div class="suggestion">
+<img src="${avatar(n)}" alt="">
+<div><b>${esc(n)}</b><div class="muted">Suggested for you</div></div>
+<button onclick="toggleFollow('${n}')">${following.includes(n)?"Following":"Follow"}</button>
+</div>`).join("");
+}
+function toggleFollow(n){
+following=following.includes(n)?following.filter(x=>x!==n):[...following,n];
+persist();renderSuggestions();
+}
+stories();
+renderFeed();
+renderSuggestions();
 </script>
 </body>
 </html>
