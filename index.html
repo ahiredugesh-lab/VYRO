@@ -3,193 +3,371 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>VYRO — Social Network</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VYRO — Social</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#090a10;color:#fff;font-family:Arial,sans-serif}
-.auth{min-height:100vh;display:grid;place-items:center;padding:20px}
-.card{width:100%;max-width:390px;background:#151722;border:1px solid #303244;border-radius:18px;padding:28px}
-.logo{font-size:38px;font-weight:900;letter-spacing:3px;color:#a78bfa}
-h2{margin-bottom:8px}
-p{color:#a5a7b6;line-height:1.5}
-input{width:100%;padding:14px;margin:8px 0;background:#090a10;border:1px solid #343647;border-radius:9px;color:white}
+body{margin:0;background:#080910;color:#f5f5fa;font-family:Arial,sans-serif}
+button,input,textarea{font:inherit}
 button{cursor:pointer}
-.primary{width:100%;padding:14px;background:#a78bfa;color:#090a10;border:0;border-radius:9px;font-weight:bold;margin-top:10px}
-.link{background:none;border:0;color:#b9a5ff;padding:12px 0}
-#status{font-size:13px;color:#ff9eae;min-height:20px}
-#app{display:none}
-header{padding:18px 5%;border-bottom:1px solid #292b39;display:flex;justify-content:space-between;align-items:center}
-header .logo{font-size:28px}
-header button{background:#a78bfa;border:0;border-radius:8px;padding:10px}
-main{max-width:750px;margin:35px auto;padding:15px}
-.panel{background:#151722;border:1px solid #292b39;border-radius:14px;padding:20px;margin-bottom:18px}
-.panel h2{color:#b9a5ff}
+header{height:65px;border-bottom:1px solid #252638;display:flex;align-items:center;justify-content:space-between;padding:0 6%;position:sticky;top:0;background:#0c0d17;z-index:5}
+.logo{font-size:27px;font-weight:900;color:#a99bff;letter-spacing:2px}
+header span{color:#999}
+.layout{max-width:1100px;margin:25px auto;display:grid;grid-template-columns:210px minmax(0,600px) 220px;gap:22px;padding:0 14px}
+.panel,.card{background:#121421;border:1px solid #292b3d;border-radius:15px;padding:18px;margin-bottom:16px}
+nav button,.action{display:block;width:100%;padding:13px;margin:5px 0;border:0;border-radius:10px;background:transparent;color:#ddd;text-align:left}
+nav button:hover,.active{background:#25213e;color:#b8aaff}
+h2,h3{margin-top:0}
+input,textarea{width:100%;padding:13px;border-radius:9px;border:1px solid #33364a;background:#0b0d17;color:white;margin:7px 0}
+textarea{resize:vertical;min-height:75px}
+.primary{background:#7964ed;color:white;border:0;padding:12px 17px;border-radius:9px;font-weight:bold}
+.secondary{background:#25263a;color:#eee;border:1px solid #3b3d53;padding:10px 14px;border-radius:9px}
+.post-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.avatar{width:39px;height:39px;border-radius:50%;background:#7664dc;display:grid;place-items:center;font-weight:bold}
+.post-image{width:100%;max-height:520px;object-fit:cover;border-radius:10px;margin-top:10px}
+.muted{color:#999bad;font-size:13px}
+.post-actions{display:flex;gap:12px;margin-top:12px}
+.post-actions button{background:none;border:0;color:#c3b8ff;padding:6px}
+.auth{max-width:410px;margin:80px auto;padding:25px}
+.hidden{display:none!important}
+#message{color:#ff9b9b;margin:10px 0}
+.comment{padding:9px;border-top:1px solid #303143;font-size:14px}
+.profile-line{display:flex;justify-content:space-between;align-items:center;gap:10px}
+#feed{min-width:0}
+@media(max-width:850px){.layout{grid-template-columns:1fr;max-width:650px}aside{display:none}header{padding:0 15px}}
 </style>
 </head>
 <body>
+<header>
+<div class="logo">VYRO</div>
+<span id="headerUser">Social • Connect • Share</span>
+</header>
 
-<section class="auth" id="authScreen">
-<div class="card">
-<div class="logo">VYRO.</div>
-<h2 id="title">Welcome to VYRO</h2>
-<p id="subtitle">Join the community. Share your world.</p>
-
-<form id="authForm">
-<input id="name" placeholder="Your name" hidden>
-<input id="email" type="email" placeholder="Email address" required>
-<input id="password" type="password" placeholder="Password (minimum 6 characters)" minlength="6" required>
-<div id="status" role="status"></div>
-<button type="button" class="link" id="forgot">Forgot Password?</button>
-<button class="primary" id="submit">Sign in</button>
-</form>
-
-<p id="switchText">New to VYRO?</p>
-<button class="link" id="switch">Create account</button>
+<section id="auth" class="panel auth">
+<h1 class="logo">VYRO</h1>
+<h2>Welcome to your world.</h2>
+<div id="message"></div>
+<div id="signupFields">
+<input id="name" placeholder="Your name">
 </div>
+<input id="email" type="email" placeholder="Email address">
+<input id="password" type="password" placeholder="Password">
+<button class="primary" id="authButton" style="width:100%">Create account</button>
+<p class="muted" id="switchText">Already have an account? <a href="#" id="switchAuth">Sign in</a></p>
+<p><a href="#" id="forgot" style="color:#b8aaff">Forgot password?</a></p>
 </section>
 
-<section id="app">
-<header>
-<div class="logo">VYRO.</div>
-<button id="logout">Log out</button>
-</header>
-<main>
+<div id="app" class="layout hidden">
+<aside>
 <div class="panel">
-<h2 id="welcome">Welcome to VYRO</h2>
-<p>Your account is connected successfully.</p>
+<nav>
+<button data-page="feed" class="active">⌂ &nbsp; Home</button>
+<button data-page="explore">⌕ &nbsp; Explore people</button>
+<button data-page="profile">♙ &nbsp; My profile</button>
+</nav>
+<button class="secondary" id="logout" style="width:100%">Log out</button>
 </div>
-<div class="panel">
-<h2>Your profile</h2>
-<p id="profileEmail"></p>
-<p id="profileName"></p>
+</aside>
+
+<main id="feed">
+<div id="feedPage">
+<div class="card">
+<h3>Create a post</h3>
+<textarea id="postText" placeholder="What's happening?"></textarea>
+<input id="postImage" placeholder="Image URL (optional, HTTPS)">
+<button class="primary" id="publish">Share post</button>
 </div>
-<div class="panel">
-<h2>VYRO Social</h2>
-<p>Your account system is ready. We'll build the real social feed and other features next.</p>
+<div id="posts"><p class="muted">Loading your feed...</p></div>
+</div>
+
+<div id="explorePage" class="hidden">
+<div class="card">
+<h2>Explore people</h2>
+<input id="searchInput" placeholder="Search by name">
+<div id="people"></div>
+</div>
+</div>
+
+<div id="profilePage" class="hidden">
+<div class="card" id="myProfile"></div>
+<div id="myPosts"></div>
 </div>
 </main>
-</section>
+
+<aside>
+<div class="panel">
+<h3>About VYRO</h3>
+<p class="muted">Your space to connect, share and discover.</p>
+</div>
+</aside>
+</div>
 
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
-
 import {
-getAuth,onAuthStateChanged,createUserWithEmailAndPassword,
-signInWithEmailAndPassword,signOut,updateProfile,
-sendPasswordResetEmail
+ getAuth,onAuthStateChanged,createUserWithEmailAndPassword,
+ signInWithEmailAndPassword,signOut,updateProfile,sendPasswordResetEmail
 } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
-
 import {
-getFirestore,doc,setDoc,getDoc,serverTimestamp
+ getFirestore,doc,setDoc,getDoc,collection,addDoc,
+ query,orderBy,limit,onSnapshot,serverTimestamp,
+ deleteDoc,getDocs,where
 } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
 
 const firebaseConfig={
-apiKey:"AIzaSyD5U60XLyu34C9BTScx4e1RBLLVCEISFMU",
-authDomain:"vyro-6d5a7.firebaseapp.com",
-projectId:"vyro-6d5a7",
-storageBucket:"vyro-6d5a7.firebasestorage.app",
-messagingSenderId:"539610041652",
-appId:"1:539610041652:web:4cf9ff04f013437d56e961"
+ apiKey:"AIzaSyD5U60XLyu34C9BTScx4e1RBLLVCEISFMU",
+ authDomain:"vyro-6d5a7.firebaseapp.com",
+ projectId:"vyro-6d5a7",
+ storageBucket:"vyro-6d5a7.firebasestorage.app",
+ messagingSenderId:"539610041652",
+ appId:"1:539610041652:web:4cf9ff04f013437d56e961"
 };
 
-const firebaseApp=initializeApp(firebaseConfig);
-const auth=getAuth(firebaseApp);
-const db=getFirestore(firebaseApp);
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
+let currentUser=null;
+let unsubscribePosts=null;
+let signupMode=true;
+let currentPage="feed";
 
 const $=id=>document.getElementById(id);
-let signup=false;
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const initials=s=>esc((s||"V").trim().charAt(0).toUpperCase());
+const say=s=>$("message").textContent=s;
 
-$("switch").onclick=()=>{
-signup=!signup;
-$("name").hidden=!signup;
-$("name").required=signup;
-$("title").textContent=signup?"Create your VYRO account":"Welcome to VYRO";
-$("subtitle").textContent=signup?"Join the community and share your world.":"Sign in to your account.";
-$("submit").textContent=signup?"Create account":"Sign in";
-$("switchText").textContent=signup?"Already have an account?":"New to VYRO?";
-$("switch").textContent=signup?"Sign in":"Create account";
-$("forgot").hidden=signup;
-$("status").textContent="";
+$("switchAuth").onclick=e=>{
+ e.preventDefault();
+ signupMode=!signupMode;
+ $("signupFields").classList.toggle("hidden",!signupMode);
+ $("authButton").textContent=signupMode?"Create account":"Sign in";
+ $("switchText").innerHTML=signupMode?
+ 'Already have an account? <a href="#" id="switchAuth">Sign in</a>':
+ 'New to VYRO? <a href="#" id="switchAuth">Create account</a>';
+ $("switchAuth").onclick=e=>{e.preventDefault();$("switchAuth").dispatchEvent(new Event("click"))};
+ say("");
 };
 
-$("authForm").onsubmit=async e=>{
-e.preventDefault();
-$("submit").disabled=true;
-$("status").textContent="Please wait…";
-
-const email=$("email").value.trim();
-const password=$("password").value;
-const name=$("name").value.trim();
-
-try{
-if(signup){
-if(name.length<2)throw new Error("Enter a name with at least 2 characters.");
-
-const result=await createUserWithEmailAndPassword(auth,email,password);
-await updateProfile(result.user,{displayName:name});
-
-await setDoc(doc(db,"users",result.user.uid),{
-uid:result.user.uid,
-name:name,
-email:email,
-bio:"",
-photoURL:"",
-createdAt:serverTimestamp()
-});
-}else{
-await signInWithEmailAndPassword(auth,email,password);
-}
-$("status").textContent="";
-}catch(error){
-const messages={
-"auth/email-already-in-use":"This email already has an account. Please sign in.",
-"auth/invalid-email":"Enter a valid email address.",
-"auth/weak-password":"Password must have at least 6 characters.",
-"auth/invalid-credential":"Incorrect email or password.",
-"auth/too-many-requests":"Too many attempts. Please wait.",
-"auth/network-request-failed":"Check your internet connection."
-};
-$("status").textContent=messages[error.code]||error.message;
-}
-$("submit").disabled=false;
+$("authButton").onclick=async()=>{
+ const email=$("email").value.trim();
+ const password=$("password").value;
+ const name=$("name").value.trim();
+ try{
+  say("Please wait...");
+  if(signupMode){
+   if(!name)throw Error("Enter your name.");
+   const result=await createUserWithEmailAndPassword(auth,email,password);
+   await updateProfile(result.user,{displayName:name});
+   await setDoc(doc(db,"users",result.user.uid),{
+    uid:result.user.uid,name,email,bio:"",createdAt:serverTimestamp()
+   });
+  }else{
+   await signInWithEmailAndPassword(auth,email,password);
+  }
+ }catch(e){say(e.message)}
 };
 
-$("forgot").onclick=async()=>{
-const email=$("email").value.trim();
-if(!email){
-$("status").textContent="Enter your email address first.";
-return;
-}
-try{
-await sendPasswordResetEmail(auth,email);
-$("status").style.color="#8ee6b2";
-$("status").textContent="Reset email sent. Check your inbox and spam folder.";
-}catch(error){
-$("status").style.color="#ff9eae";
-$("status").textContent="Could not send reset email. Check the email and try again.";
-}
+$("forgot").onclick=async e=>{
+ e.preventDefault();
+ const email=$("email").value.trim();
+ if(!email){say("Enter your email address first.");return}
+ try{await sendPasswordResetEmail(auth,email);say("Password reset email sent.")}
+ catch(e){say(e.message)}
 };
 
 $("logout").onclick=()=>signOut(auth);
 
 onAuthStateChanged(auth,async user=>{
-if(!user){
-$("authScreen").style.display="grid";
-$("app").style.display="none";
-return;
+ currentUser=user;
+ if(user){
+  $("auth").classList.add("hidden");
+  $("app").classList.remove("hidden");
+  $("headerUser").textContent=user.displayName||user.email;
+  try{
+   const profile=await getDoc(doc(db,"users",user.uid));
+   if(!profile.exists())await setDoc(doc(db,"users",user.uid),{
+    uid:user.uid,name:user.displayName||"VYRO User",email:user.email,bio:""
+   },{merge:true});
+  }catch(e){console.error(e)}
+  startFeed();
+  showPage("feed");
+ }else{
+  if(unsubscribePosts)unsubscribePosts();
+  $("app").classList.add("hidden");
+  $("auth").classList.remove("hidden");
+ }
+});
+
+function startFeed(){
+ if(unsubscribePosts)unsubscribePosts();
+ const q=query(collection(db,"posts"),orderBy("createdAt","desc"),limit(50));
+ unsubscribePosts=onSnapshot(q,snap=>{
+  $("posts").innerHTML="";
+  if(snap.empty){$("posts").innerHTML='<div class="card">No posts yet. Be the first to share something!</div>';return}
+  snap.forEach(d=>renderPost(d.id,d.data(),$("posts")));
+ },e=>{$("posts").textContent="Feed error: "+e.message});
 }
 
-$("authScreen").style.display="none";
-$("app").style.display="block";
+async function renderPost(id,p,target){
+ const userDoc=await getDoc(doc(db,"users",p.userId));
+ const name=userDoc.exists()?userDoc.data().name:"VYRO User";
+ const likeRef=doc(db,"posts",id,"likes",currentUser.uid);
+ const likeSnap=await getDoc(likeRef);
+ const likes=await getDocs(collection(db,"posts",id,"likes"));
+ const comments=await getDocs(collection(db,"posts",id,"comments"));
+ const card=document.createElement("article");
+ card.className="card";
+ card.innerHTML=`
+ <div class="post-head">
+  <div class="avatar">${initials(name)}</div>
+  <div><b>${esc(name)}</b><div class="muted">${p.createdAt?.toDate?.().toLocaleString()||"Just now"}</div></div>
+ </div>
+ <p>${esc(p.text||"")}</p>
+ ${p.imageUrl?`<img class="post-image" src="${esc(p.imageUrl)}" alt="Post image" loading="lazy" referrerpolicy="no-referrer">`:""}
+ <div class="post-actions">
+  <button class="like">${likeSnap.exists()?"♥":"♡"} ${likes.size} Likes</button>
+  <button class="commentToggle">💬 ${comments.size} Comments</button>
+  ${p.userId===currentUser.uid?'<button class="delete">Delete</button>':""}
+ </div>
+ <div class="comments hidden">
+  <div class="commentList"></div>
+  <input class="commentInput" placeholder="Write a comment...">
+  <button class="primary sendComment">Comment</button>
+ </div>`;
+ card.querySelector(".like").onclick=async()=>{
+  try{
+   if((await getDoc(likeRef)).exists())await deleteDoc(likeRef);
+   else await setDoc(likeRef,{uid:currentUser.uid,createdAt:serverTimestamp()});
+   renderPost(id,p,target);
+  }catch(e){alert(e.message)}
+ };
+ card.querySelector(".commentToggle").onclick=async()=>{
+  const area=card.querySelector(".comments");
+  area.classList.toggle("hidden");
+  const list=card.querySelector(".commentList");
+  if(!area.classList.contains("hidden")){
+   const rows=await getDocs(query(collection(db,"posts",id,"comments"),orderBy("createdAt","asc")));
+   list.innerHTML=rows.docs.map(c=>`<div class="comment"><b>${esc(c.data().name||"User")}</b>: ${esc(c.data().text)}</div>`).join("")||'<p class="muted">No comments yet.</p>';
+  }
+ };
+ card.querySelector(".sendComment").onclick=async()=>{
+  const input=card.querySelector(".commentInput");
+  const text=input.value.trim();
+  if(!text)return;
+  try{
+   await addDoc(collection(db,"posts",id,"comments"),{
+    userId:currentUser.uid,name:currentUser.displayName||"VYRO User",
+    text,createdAt:serverTimestamp()
+   });
+   input.value="";
+   card.querySelector(".commentToggle").click();
+   card.querySelector(".commentToggle").click();
+  }catch(e){alert(e.message)}
+ };
+ const del=card.querySelector(".delete");
+ if(del)del.onclick=async()=>{
+  if(confirm("Delete this post?")){
+   try{await deleteDoc(doc(db,"posts",id))}catch(e){alert(e.message)}
+  }
+ };
+ target.appendChild(card);
+}
 
-const profile=await getDoc(doc(db,"users",user.uid));
-const data=profile.exists()?profile.data():{};
+$("publish").onclick=async()=>{
+ const text=$("postText").value.trim();
+ const imageUrl=$("postImage").value.trim();
+ if(!text&&!imageUrl){alert("Write something or add an image URL.");return}
+ if(imageUrl&&!/^https:\/\//i.test(imageUrl)){alert("Image URL must start with https://");return}
+ try{
+  $("publish").disabled=true;
+  await addDoc(collection(db,"posts"),{
+   userId:currentUser.uid,text,imageUrl,
+   createdAt:serverTimestamp()
+  });
+  $("postText").value="";
+  $("postImage").value="";
+ }catch(e){alert("Could not publish: "+e.message)}
+ finally{$("publish").disabled=false}
+};
 
-$("welcome").textContent="Welcome, "+(user.displayName||"VYRO member");
-$("profileEmail").textContent=user.email||"";
-$("profileName").textContent="Name: "+(data.name||user.displayName||"Member");
-});
+function showPage(page){
+ currentPage=page;
+ ["feedPage","explorePage","profilePage"].forEach(id=>$(id).classList.add("hidden"));
+ $(page+"Page").classList.remove("hidden");
+ document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+ if(page==="profile")loadProfile();
+ if(page==="explore")searchPeople("");
+}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+
+async function loadProfile(){
+ const ref=doc(db,"users",currentUser.uid);
+ const snap=await getDoc(ref);
+ const p=snap.data()||{};
+ const following=await getDocs(collection(db,"users",currentUser.uid,"following"));
+ const followers=await getDocs(collection(db,"users",currentUser.uid,"followers"));
+ $("myProfile").innerHTML=`
+ <h2>My profile</h2>
+ <h3>${esc(p.name||currentUser.displayName||"VYRO User")}</h3>
+ <p class="muted">${esc(currentUser.email)}</p>
+ <p>${esc(p.bio||"No bio yet.")}</p>
+ <p>${followers.size} Followers · ${following.size} Following</p>
+ <input id="editName" placeholder="Change your name" value="${esc(p.name||"")}">
+ <input id="editBio" placeholder="Write a short bio" value="${esc(p.bio||"")}">
+ <button class="primary" id="saveProfile">Save profile</button>`;
+ $("saveProfile").onclick=async()=>{
+  const name=$("editName").value.trim();
+  const bio=$("editBio").value.trim();
+  if(!name){alert("Name cannot be empty.");return}
+  try{
+   await setDoc(ref,{name,bio},{merge:true});
+   await updateProfile(currentUser,{displayName:name});
+   $("headerUser").textContent=name;
+   loadProfile();
+  }catch(e){alert(e.message)}
+ };
+ $("myPosts").innerHTML="<h3>Your posts</h3>";
+ const posts=await getDocs(query(collection(db,"posts"),where("userId","==",currentUser.uid)));
+ posts.forEach(d=>renderPost(d.id,d.data(),$("myPosts")));
+}
+
+$("searchInput").oninput=e=>searchPeople(e.target.value.trim());
+
+async function searchPeople(term){
+ const area=$("people");
+ area.innerHTML='<p class="muted">Searching...</p>';
+ try{
+  const snap=await getDocs(collection(db,"users"));
+  area.innerHTML="";
+  let count=0;
+  snap.forEach(d=>{
+   const p=d.data();
+   if(d.id===currentUser.uid)return;
+   if(term&&!String(p.name||"").toLowerCase().includes(term.toLowerCase()))return;
+   count++;
+   const row=document.createElement("div");
+   row.className="panel profile-line";
+   row.innerHTML=`<div><b>${esc(p.name||"VYRO User")}</b><div class="muted">${esc(p.bio||"")}</div></div><button class="secondary follow">Follow</button>`;
+   const btn=row.querySelector(".follow");
+   const followingRef=doc(db,"users",currentUser.uid,"following",d.id);
+   const followerRef=doc(db,"users",d.id,"followers",currentUser.uid);
+   getDoc(followingRef).then(s=>{btn.textContent=s.exists()?"Following":"Follow"});
+   btn.onclick=async()=>{
+    try{
+     if((await getDoc(followingRef)).exists()){
+      await deleteDoc(followingRef);await deleteDoc(followerRef);btn.textContent="Follow";
+     }else{
+      await setDoc(followingRef,{uid:d.id,createdAt:serverTimestamp()});
+      await setDoc(followerRef,{uid:currentUser.uid,createdAt:serverTimestamp()});
+      btn.textContent="Following";
+     }
+    }catch(e){alert(e.message)}
+   };
+   area.appendChild(row);
+  });
+  if(!count)area.textContent="No users found.";
+ }catch(e){area.textContent="Search error: "+e.message}
+}
 </script>
 </body>
 </html>
